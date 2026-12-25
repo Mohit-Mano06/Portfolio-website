@@ -1,43 +1,21 @@
-# Portfolio Website - Mohit M
+# Portfolio website - Mohit Manoharan
 
-A premium single-page portfolio built with clean HTML, Tailwind CSS via CDN, custom CSS, and lightweight JavaScript animations.
-
-## Features
-
-- Apple-inspired minimal layout with generous whitespace
-- Terminal-style hero intro with typing animation and blinking cursor
-- Smooth scroll navigation and section reveal animations
-- Subtle mouse-based parallax for the hero background
-- Responsive layout for mobile and desktop
-- Project, about, and contact sections in a clean one-page flow
-
-## Stack
-
-- HTML5
-- Tailwind CSS
-- Custom CSS animations
-- Vanilla JavaScript
-
-## Structure
-
-```text
-Portfolio-website/
-├── assets/
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-├── index.html
-└── README.md
-```
+A single-page portfolio built with React, TypeScript and Vite.
 
 ## Run
 
-Open `index.html` in a modern browser.
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # type-check and build into dist/
+npm run preview  # serve the built site
+```
 
-## Contact
+## Structure
 
-- Email: mohit7052015@gmail.com
-- Location: Hyderabad, India
-- LinkedIn: https://www.linkedin.com/in/mohit-manoharan-2ba16722a/
-- GitHub: https://github.com/Mohit-Mano06
+- `src/data.ts` - all the text on the page
+- `src/App.tsx` - page layout
+- `src/components/` - background blobs, cursor, theme switcher
+- `src/style.css` - all styling
+- `themes.md` - colour themes, first one is the default (switcher shows in `npm run dev` only)
+- `assets/` - icons (not used by the current page)
