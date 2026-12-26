@@ -1,0 +1,115 @@
+.roles {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A thin line with a dot beside each role; the current one is filled. */
+.roles > li {
+  position: relative;
+  padding: 0 0 1.5rem 2rem;
+}
+
+.roles > li::before {
+  content: '';
+  position: absolute;
+  top: 2.2rem;
+  bottom: -2.2rem;
+  left: 5px;
+  width: 2px;
+  background: var(--line);
+}
+
+.roles > li:last-child {
+  padding-bottom: 0;
+}
+
+.roles > li:last-child::before {
+  display: none;
+}
+
+.roles > li::after {
+  content: '';
+  position: absolute;
+  top: 2.2rem;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.roles > li:first-child::after {
+  background: var(--cyan);
+}
+
+/* Company and dates on the left, the work on the right. */
+.role {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  padding: 1.75rem;
+  font-size: 0.9rem;
+}
+
+.role header h3 {
+  font-size: 1.4rem;
+}
+
+.present-tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--cyan); /* the accent: marigold by default */
+  border-radius: 4px;
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.role header p {
+  margin: 0;
+}
+
+.role-title {
+  color: var(--cyan);
+  line-height: 1.5;
+}
+
+.role .role-when {
+  margin-top: 0.5rem;
+  color: var(--dim);
+}
+
+.role ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.role li + li {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 760px) {
+  .roles > li {
+    padding-left: 1.5rem;
+  }
+
+  .role {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+}
+
+/* Nothing to list, so the heading gets the whole width. */
+.role:not(:has(ul)) {
+  grid-template-columns: 1fr;
+}
+
+/* A single point reads as a sentence, so it needs no bullet. */
+.role li:only-child {
+  list-style: none;
+}

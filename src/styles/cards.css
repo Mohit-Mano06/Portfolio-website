@@ -1,0 +1,115 @@
+a {
+  color: var(--cyan);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  padding: 1.25rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  color: var(--dim);
+  font-size: 0.75rem;
+}
+
+.result {
+  color: var(--cyan);
+}
+
+/* Colour logos on plain tiles; the brand colour shows on hover. */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.1rem 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.skills img {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  transition: scale 0.2s ease;
+}
+
+.skills li:hover {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  border-color: var(--brand);
+}
+
+.skills li:hover img {
+  scale: 1.15;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.4);
+}
+
+
+.badge {
+  margin: 0;
+  padding: 0 0.5rem;
+  border: 1px solid var(--violet);
+  border-radius: 999px;
+  color: var(--violet);
+  font-size: 0.7rem;
+}
+
+.repo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.repo:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.repo img {
+  width: 1.1rem;
+  height: 1.1rem;
+  filter: brightness(0) invert(0.92);
+}

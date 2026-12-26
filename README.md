@@ -15,7 +15,8 @@ npm run preview  # serve the built site
 
 - `src/data.ts` - all the text on the page
 - `src/App.tsx` - page layout
-- `src/components/` - background blobs, cursor, theme switcher
-- `src/style.css` - all styling
-- `themes.md` - colour themes, first one is the default (switcher shows in `npm run dev` only)
+- `src/sections.tsx` - the sections and their order
+- `src/components/` - intro, dot field, eyes, project cards, timeline, colour palettes
+- `src/styles/` - all styling
+- `themes.md` - colour themes from the previous design (not used by the current page)
 - `assets/` - icons (not used by the current page)

@@ -1,0 +1,24 @@
+:root {
+  --bg: #000;
+  --panel: #0c0c0c;
+  --line: #242424;
+  --text: #f2f0ea;
+  --dim: #8d8a83;
+  --dot: #2e2e2e;
+  --cyan: #ffb000; /* accent; replaced by the chosen palette */
+  --violet: #2fd4a7; /* second colour */
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+}

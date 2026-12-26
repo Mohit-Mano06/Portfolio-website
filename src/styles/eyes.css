@@ -1,0 +1,59 @@
+.eyes {
+  --size: clamp(5rem, 13vw, 10rem);
+  display: flex;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.eye {
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: 3px solid #15151d;
+  border-radius: 50%;
+  background: #f4f4f4;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.5);
+  animation: blink-eye 5s infinite;
+}
+
+.pupil {
+  position: relative;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: #15151d;
+  transition: translate 0.08s linear;
+}
+
+/* The glint. */
+.pupil::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  right: 20%;
+  width: 24%;
+  height: 24%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+@keyframes blink-eye {
+  0%,
+  94%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes,
+  .eye,
+  .pupil {
+    animation: none;
+    transition: none;
+  }
+}
