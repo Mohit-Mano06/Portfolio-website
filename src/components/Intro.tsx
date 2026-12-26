@@ -40,7 +40,7 @@ export default function Intro() {
   return (
     <div className={done ? 'intro-screen intro-done' : 'intro-screen'}>
       <Decode text="WELCOME" onDone={finish} />
-      <p className="skip-hint">press any key or click to skip</p>
+      <p className="skip-hint">{window.matchMedia('(pointer: coarse)').matches ? 'tap to skip' : 'press any key or click to skip'}</p>
     </div>
   )
 }

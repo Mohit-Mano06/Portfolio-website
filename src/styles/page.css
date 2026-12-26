@@ -126,8 +126,43 @@ main {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-bottom: 0;
+  }
+
+  /* The section links get their own row, which swipes sideways. */
   .jump {
-    display: none;
+    order: 1;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .jump a {
+    padding: 0.8rem 0;
+  }
+
+  .hero {
+    min-height: calc(100dvh - 6rem);
+  }
+
+  .contact {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .contact a {
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-decoration: none;
   }
 }
 
