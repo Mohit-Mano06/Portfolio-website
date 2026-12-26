@@ -47,6 +47,13 @@ html {
   gap: 1.25rem;
 }
 
+.dev-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
 .top select {
   padding: 0.35rem 0.5rem;
   border: 1px solid var(--line);

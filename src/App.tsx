@@ -2,17 +2,22 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import { profile } from './data'
 import Dots from './components/Dots'
 import Intro from './components/Intro'
-import Eyes from './components/Eyes'
+import Network from './components/Network'
+import Cursor, { cursorStyles, hasMouse } from './components/Cursor'
 import { palettes } from './components/palettes'
 import { sections } from './sections'
 import './styles/cards.css'
 import './styles/page.css'
+import './styles/spotlight.css'
 
 const PALETTE_KEY = 'palette'
+const CURSOR_KEY = 'cursor'
 
 export default function App() {
   const [id, setId] = useState(() => (import.meta.env.DEV ? localStorage.getItem(PALETTE_KEY) : null))
   const palette = palettes.find((p) => p.id === id) ?? palettes[0]
+
+  const [cursor, setCursor] = useState(() => (import.meta.env.DEV && localStorage.getItem(CURSOR_KEY)) || 'figma')
 
   // Set on the root so the intro and dots use the same colours.
   useLayoutEffect(() => {
@@ -20,6 +25,19 @@ export default function App() {
     root.setProperty('--cyan', palette.accent)
     root.setProperty('--violet', palette.second)
   }, [palette])
+
+  // Tell the card under the mouse where the mouse is, for its spotlight.
+  useEffect(() => {
+    const light = (event: PointerEvent) => {
+      const card = (event.target as Element).closest<HTMLElement>('.card, .project')
+      if (!card) return
+      const box = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${event.clientX - box.left}px`)
+      card.style.setProperty('--my', `${event.clientY - box.top}px`)
+    }
+    window.addEventListener('pointermove', light)
+    return () => window.removeEventListener('pointermove', light)
+  }, [])
 
   // Fade each section in the first time it scrolls into view.
   useEffect(() => {
@@ -41,6 +59,7 @@ export default function App() {
     <>
       <Intro />
       <Dots palette={palette.id} />
+      <Cursor kind={cursor} />
 
       <nav className="top" aria-label="Sections">
         <a className="home" href="#top">
@@ -53,22 +72,40 @@ export default function App() {
             </a>
           ))}
         </div>
-        {/* For comparing colours while developing; visitors get the first palette. */}
+        {/* For comparing colours and cursors while developing; visitors get the defaults. */}
         {import.meta.env.DEV && (
-          <select
-            aria-label="Colour palette"
-            value={palette.id}
-            onChange={(event) => {
-              localStorage.setItem(PALETTE_KEY, event.target.value)
-              setId(event.target.value)
-            }}
-          >
-            {palettes.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+          <div className="dev-tools">
+            <select
+              aria-label="Colour palette"
+              value={palette.id}
+              onChange={(event) => {
+                localStorage.setItem(PALETTE_KEY, event.target.value)
+                setId(event.target.value)
+              }}
+            >
+              {palettes.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+            {hasMouse() && (
+              <select
+                aria-label="Cursor style"
+                value={cursor}
+                onChange={(event) => {
+                  localStorage.setItem(CURSOR_KEY, event.target.value)
+                  setCursor(event.target.value)
+                }}
+              >
+                {cursorStyles.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
         )}
       </nav>
 
@@ -91,7 +128,7 @@ export default function App() {
               <a href={`mailto:${profile.email}`}>email</a>
             </p>
           </div>
-          <Eyes />
+          <Network key={palette.id} />
         </header>
 
         {sections.map((s) => (

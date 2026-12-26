@@ -1,0 +1,109 @@
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor select {
+  cursor: pointer !important;
+}
+
+/* Every part sits at the top left and is moved to the mouse with `translate`. */
+.cursor i {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  font-style: normal;
+  pointer-events: none;
+}
+
+.cursor[hidden] {
+  display: none;
+}
+
+.cursor-figma .cursor-dot {
+  display: none;
+}
+
+.cursor-figma svg {
+  display: block;
+  margin: -1px 0 0 -1px;
+  fill: var(--cyan);
+  stroke: #000;
+}
+
+.cursor-figma span {
+  position: absolute;
+  top: 23px;
+  left: 19px;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cursor-ring .cursor-dot,
+.cursor-snap .cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+
+.cursor-ring .cursor-shape {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border: 1.5px solid var(--cyan);
+  border-radius: 50%;
+  transition:
+    scale 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cursor-ring.over .cursor-shape {
+  background: color-mix(in srgb, var(--cyan) 15%, transparent);
+  scale: 1.6;
+}
+
+.cursor-blend .cursor-dot {
+  display: none;
+}
+
+/* White in difference mode inverts whatever is underneath. */
+.cursor-blend .cursor-shape {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  transition: scale 0.25s ease;
+}
+
+.cursor-blend.over .cursor-shape {
+  scale: 3;
+}
+
+.cursor-snap .cursor-shape {
+  border: 1.5px solid var(--cyan);
+  transition:
+    translate 0.15s ease-out,
+    width 0.15s ease-out,
+    height 0.15s ease-out,
+    border-radius 0.15s ease-out;
+}
+
+.cursor-snap.over .cursor-dot {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor .cursor-shape {
+    transition: none;
+  }
+}

@@ -1,0 +1,40 @@
+/* A soft glow that tracks the mouse inside a card and lights the nearest edge. */
+@media (hover: hover) and (pointer: fine) {
+  .card {
+    position: relative; /* .project is already positioned, by being sticky */
+  }
+
+  :is(.card, .project)::before,
+  :is(.card, .project)::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  /* The wash across the card. */
+  :is(.card, .project)::before {
+    background: radial-gradient(
+      22rem circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--cyan) 9%, transparent),
+      transparent 70%
+    );
+  }
+
+  /* The same light, cut down to a 1px ring around the edge. */
+  :is(.card, .project)::after {
+    padding: 1px;
+    background: radial-gradient(14rem circle at var(--mx) var(--my), var(--cyan), transparent 70%);
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+
+  :is(.card, .project):hover::before,
+  :is(.card, .project):hover::after {
+    opacity: 1;
+  }
+}

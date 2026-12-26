@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+=<>/\\[]{}'
-const DURATION = 1800
-const HOLD = 600
+const DURATION = 900
+const HOLD = 300
 
 const randomGlyph = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
 
